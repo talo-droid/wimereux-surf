@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-04T07:09",
+ "maj": "2026-12-05T00:21",
  "vendredi": "2026-12-11",
  "dimanche": "2026-12-13",
  "verdict": "PAS ENCORE",
@@ -14,14 +14,87 @@
   {
    "date": "2026-12-11",
    "nom": "vendredi 11",
-   "statut": "pas encore",
+   "statut": "bon",
    "raison": null,
-   "creneau": null,
-   "confiance": null,
-   "houle_max_m": 0,
-   "vent_max_kt": 0,
-   "rafales_max_kt": 0,
-   "heures": []
+   "creneau": {
+    "debut": "14:00",
+    "fin": "17:00",
+    "hauteur_m": 1.17,
+    "tpeak_s": 7.6,
+    "dir_houle": 293,
+    "vent_kt": 6,
+    "dir_vent": 25
+   },
+   "confiance": 0.57,
+   "houle_max_m": 1.38,
+   "vent_max_kt": 14,
+   "rafales_max_kt": 25,
+   "heures": [
+    {
+     "h": 9,
+     "houle": 1.38,
+     "t": 7.4,
+     "vent": 14,
+     "dv": 6,
+     "ok": false
+    },
+    {
+     "h": 10,
+     "houle": 1.34,
+     "t": 7.5,
+     "vent": 14,
+     "dv": 10,
+     "ok": false
+    },
+    {
+     "h": 11,
+     "houle": 1.3,
+     "t": 7.5,
+     "vent": 13,
+     "dv": 13,
+     "ok": false
+    },
+    {
+     "h": 12,
+     "houle": 1.28,
+     "t": 7.5,
+     "vent": 13,
+     "dv": 16,
+     "ok": false
+    },
+    {
+     "h": 13,
+     "houle": 1.24,
+     "t": 7.5,
+     "vent": 13,
+     "dv": 19,
+     "ok": false
+    },
+    {
+     "h": 14,
+     "houle": 1.2,
+     "t": 7.6,
+     "vent": 6,
+     "dv": 29,
+     "ok": true
+    },
+    {
+     "h": 15,
+     "houle": 1.18,
+     "t": 7.6,
+     "vent": 6,
+     "dv": 25,
+     "ok": true
+    },
+    {
+     "h": 16,
+     "houle": 1.14,
+     "t": 7.7,
+     "vent": 6,
+     "dv": 21,
+     "ok": true
+    }
+   ]
   },
   {
    "date": "2026-12-12",
