@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-05T00:21",
+ "maj": "2026-12-05T15:32",
  "vendredi": "2026-12-11",
  "dimanche": "2026-12-13",
  "verdict": "PAS ENCORE",
@@ -14,85 +14,77 @@
   {
    "date": "2026-12-11",
    "nom": "vendredi 11",
-   "statut": "bon",
+   "statut": "trop petit",
    "raison": null,
-   "creneau": {
-    "debut": "14:00",
-    "fin": "17:00",
-    "hauteur_m": 1.17,
-    "tpeak_s": 7.6,
-    "dir_houle": 293,
-    "vent_kt": 6,
-    "dir_vent": 25
-   },
-   "confiance": 0.57,
-   "houle_max_m": 1.38,
-   "vent_max_kt": 14,
-   "rafales_max_kt": 25,
+   "creneau": null,
+   "confiance": null,
+   "houle_max_m": 2.44,
+   "vent_max_kt": 11,
+   "rafales_max_kt": 18,
    "heures": [
     {
      "h": 9,
-     "houle": 1.38,
-     "t": 7.4,
-     "vent": 14,
-     "dv": 6,
+     "houle": 2.14,
+     "t": 5.8,
+     "vent": 11,
+     "dv": 257,
      "ok": false
     },
     {
      "h": 10,
-     "houle": 1.34,
-     "t": 7.5,
-     "vent": 14,
-     "dv": 10,
+     "houle": 2.22,
+     "t": 5.9,
+     "vent": 11,
+     "dv": 264,
      "ok": false
     },
     {
      "h": 11,
-     "houle": 1.3,
-     "t": 7.5,
-     "vent": 13,
-     "dv": 13,
+     "houle": 2.3,
+     "t": 6.0,
+     "vent": 11,
+     "dv": 271,
      "ok": false
     },
     {
      "h": 12,
-     "houle": 1.28,
-     "t": 7.5,
-     "vent": 13,
-     "dv": 16,
+     "houle": 2.36,
+     "t": 6.0,
+     "vent": 10,
+     "dv": 278,
      "ok": false
     },
     {
      "h": 13,
-     "houle": 1.24,
-     "t": 7.5,
-     "vent": 13,
-     "dv": 19,
+     "houle": 2.44,
+     "t": 6.2,
+     "vent": 10,
+     "dv": 285,
      "ok": false
     },
     {
      "h": 14,
-     "houle": 1.2,
-     "t": 7.6,
-     "vent": 6,
-     "dv": 29,
-     "ok": true
+     "houle": 2.44,
+     "t": 6.3,
+     "vent": 10,
+     "dv": 288,
+     "ok": false
     },
     {
      "h": 15,
-     "houle": 1.18,
-     "t": 7.6,
-     "vent": 6,
-     "dv": 25,
-     "ok": true
+     "houle": 2.44,
+     "t": 6.5,
+     "vent": 11,
+     "dv": 290,
+     "ok": false
     },
     {
      "h": 16,
-     "houle": 1.14,
-     "t": 7.7,
-     "vent": 6,
-     "dv": 21,
-     "ok": true
+     "houle": 2.44,
+     "t": 6.5,
+     "vent": 11,
+     "dv": 293,
+     "ok": false
     }
    ]
   },
