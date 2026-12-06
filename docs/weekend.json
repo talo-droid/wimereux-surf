@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-05T15:32",
+ "maj": "2026-12-06T15:33",
  "vendredi": "2026-12-11",
  "dimanche": "2026-12-13",
  "verdict": "PAS ENCORE",
@@ -18,72 +18,72 @@
    "raison": null,
    "creneau": null,
    "confiance": null,
-   "houle_max_m": 2.44,
-   "vent_max_kt": 11,
-   "rafales_max_kt": 18,
+   "houle_max_m": 1.46,
+   "vent_max_kt": 12,
+   "rafales_max_kt": 22,
    "heures": [
     {
      "h": 9,
-     "houle": 2.14,
-     "t": 5.8,
-     "vent": 11,
-     "dv": 257,
+     "houle": 1.46,
+     "t": 6.7,
+     "vent": 10,
+     "dv": 315,
      "ok": false
     },
     {
      "h": 10,
-     "houle": 2.22,
-     "t": 5.9,
-     "vent": 11,
-     "dv": 264,
+     "houle": 1.42,
+     "t": 6.7,
+     "vent": 10,
+     "dv": 314,
      "ok": false
     },
     {
      "h": 11,
-     "houle": 2.3,
-     "t": 6.0,
-     "vent": 11,
-     "dv": 271,
+     "houle": 1.38,
+     "t": 6.8,
+     "vent": 10,
+     "dv": 312,
      "ok": false
     },
     {
      "h": 12,
-     "houle": 2.36,
-     "t": 6.0,
-     "vent": 10,
-     "dv": 278,
+     "houle": 1.36,
+     "t": 6.8,
+     "vent": 12,
+     "dv": 311,
      "ok": false
     },
     {
      "h": 13,
-     "houle": 2.44,
-     "t": 6.2,
-     "vent": 10,
-     "dv": 285,
+     "houle": 1.32,
+     "t": 6.8,
+     "vent": 12,
+     "dv": 309,
      "ok": false
     },
     {
      "h": 14,
-     "houle": 2.44,
-     "t": 6.3,
-     "vent": 10,
-     "dv": 288,
+     "houle": 1.28,
+     "t": 6.9,
+     "vent": 12,
+     "dv": 305,
      "ok": false
     },
     {
      "h": 15,
-     "houle": 2.44,
-     "t": 6.5,
+     "houle": 1.24,
+     "t": 6.9,
      "vent": 11,
-     "dv": 290,
+     "dv": 301,
      "ok": false
     },
     {
      "h": 16,
-     "houle": 2.44,
-     "t": 6.5,
-     "vent": 11,
-     "dv": 293,
+     "houle": 1.2,
+     "t": 7.0,
+     "vent": 10,
+     "dv": 297,
      "ok": false
     }
    ]
@@ -91,14 +91,79 @@
   {
    "date": "2026-12-12",
    "nom": "samedi 12",
-   "statut": "pas encore",
+   "statut": "trop petit",
    "raison": null,
    "creneau": null,
    "confiance": null,
-   "houle_max_m": 0,
-   "vent_max_kt": 0,
-   "rafales_max_kt": 0,
-   "heures": []
+   "houle_max_m": 0.74,
+   "vent_max_kt": 11,
+   "rafales_max_kt": 18,
+   "heures": [
+    {
+     "h": 9,
+     "houle": 0.74,
+     "t": 8.1,
+     "vent": 9,
+     "dv": 294,
+     "ok": false
+    },
+    {
+     "h": 10,
+     "houle": 0.72,
+     "t": 8.1,
+     "vent": 9,
+     "dv": 290,
+     "ok": false
+    },
+    {
+     "h": 11,
+     "houle": 0.72,
+     "t": 8.0,
+     "vent": 10,
+     "dv": 285,
+     "ok": false
+    },
+    {
+     "h": 12,
+     "houle": 0.7,
+     "t": 8.0,
+     "vent": 10,
+     "dv": 281,
+     "ok": false
+    },
+    {
+     "h": 13,
+     "houle": 0.7,
+     "t": 7.9,
+     "vent": 11,
+     "dv": 276,
+     "ok": false
+    },
+    {
+     "h": 14,
+     "houle": 0.68,
+     "t": 7.8,
+     "vent": 11,
+     "dv": 276,
+     "ok": false
+    },
+    {
+     "h": 15,
+     "houle": 0.68,
+     "t": 7.8,
+     "vent": 11,
+     "dv": 276,
+     "ok": false
+    },
+    {
+     "h": 16,
+     "houle": 0.66,
+     "t": 7.8,
+     "vent": 10,
+     "dv": 277,
+     "ok": false
+    }
+   ]
   },
   {
    "date": "2026-12-13",
