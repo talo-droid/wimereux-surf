@@ -1025,12 +1025,16 @@ def recuperer_houle(sp, heures: int) -> dict[datetime, dict]:
     recalage = {}
     for mod in MODELES_HOULE:
         communes = sorted(t for t in fr if t in prev[mod])
+        # Rapport pic / moyenne mesuré seulement sur une vraie mer (≥ 40 cm) :
+        # par mer plate, le pic saute entre un clapot de 3 s et un reste de
+        # houle de 10 s et le rapport ne veut plus rien dire. Borné à la plage
+        # physique d'un spectre de mer du vent ou de houle (×0,9 à ×1,35).
         rapports = sorted(fr[t][1] / prev[mod][t][1] for t in communes
-                          if fr[t][1] and prev[mod][t][1])
+                          if fr[t][1] and prev[mod][t][1] and fr[t][0] >= 0.4)
         k = rapports[len(rapports) // 2] if rapports else 1.0
         fin = communes[-6:]
         dh = (sum(fr[t][0] - prev[mod][t][0] for t in fin) / len(fin)) if fin else 0.0
-        recalage[mod] = (min(1.6, max(0.8, k)), dh)
+        recalage[mod] = (min(1.35, max(0.9, k)), dh)
 
     resultat = {}
     for t in temps:
