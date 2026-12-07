@@ -31,7 +31,8 @@ jobs:
 
       - name: Noter le week-end
         run: |
-          python weekend.py > message.txt
+          # Un second essai deux minutes plus tard si Open-Meteo a saturé.
+          python weekend.py > message.txt || { sleep 120; python weekend.py > message.txt; }
           if [ -s message.txt ]; then cat message.txt; fi
 
       - name: Notifier

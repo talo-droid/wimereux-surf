@@ -28,6 +28,15 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Houle MFWAM-FR (Météo-France, 2,5 km)
+        # Facultatif : en cas d'échec, previsions.py retombe sur Open-Meteo.
+        # Le dernier run complet n'est téléchargé qu'une fois (~250 Mo).
+        continue-on-error: true
+        timeout-minutes: 10
+        run: |
+          pip install --quiet eccodes
+          python mfwam.py
+
       - name: Calculer les notes
         env:
           API_MAREE_KEY: ${{ secrets.API_MAREE_KEY }}
@@ -82,6 +91,7 @@ jobs:
           # marees_cache.json est tenu par la tâche « Marées », pas ici.
           python widget.py || true
           git add docs/data.json docs/widget.json archives/ etat_alertes.json observations/
+          git add mfwam_cache.json 2>/dev/null || true
           git diff --staged --quiet || git commit -m "Prévisions $(date -u +'%Y-%m-%d %H:%M UTC')"
           # Le contrôle à la pleine mer (maree.yml) peut avoir publié entre-temps.
           for essai in 1 2 3; do
