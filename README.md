@@ -401,8 +401,33 @@ caler l'outil sur du bruit.
 
 Données de marée fournies par api-maree.fr sous licence CC BY, calculées à
 partir de composantes harmoniques Ifremer / PREVIMER, elles-mêmes sous licence
-CC BY. Houle, vent, courant et indices convectifs : Open-Meteo (modèles DWD
-EWAM et GWAM pour la houle).
+CC BY. Houle à courte échéance : Météo-France, modèle MFWAM-FR, données
+publiques sous Licence Ouverte 2.0. Houle au-delà, vent, courant et indices
+convectifs : Open-Meteo (modèles DWD EWAM et GWAM, Météo-France MFWAM).
+
+## Modèles de vagues
+
+La houle vient de quatre modèles, pris dans cet ordre :
+
+- **MFWAM-FR** (Météo-France), 2,5 km, horaire, ~48 h : la référence à courte
+  échéance. Il n'est pas sur Open-Meteo : `mfwam.py` télécharge le dernier run
+  complet sur le dépôt public de Météo-France (un GRIB2 de 5 Mo par heure,
+  quatre runs par jour, en ligne 4 h 30 après l'heure du run) et garde les
+  valeurs aux points de houle dans `mfwam_cache.json` ;
+- **EWAM** (DWD), ~5 km, jusqu'à 78 h ;
+- **MFWAM** (Météo-France global), ~8 km — le « MFWAM 10 km » de Windguru —,
+  jusqu'à 10 jours ;
+- **GWAM** (DWD), ~25 km, en secours.
+
+MFWAM-FR donne la vraie période pic, alors qu'Open-Meteo ne fournit plus que la
+période moyenne. Pour qu'il n'y ait pas de marche à 48 h, le modèle relais est
+recalé sur MFWAM-FR : sa période est multipliée par le rapport médian des deux
+sur les heures communes, et l'écart de hauteur s'efface en douze heures. Le
+modèle retenu s'affiche dans l'infobulle des cases de hauteur, avec l'écart à
+la médiane des autres modèles ; au-delà de 30 cm, la fiabilité baisse.
+
+Si le dépôt de Météo-France ne répond pas, l'étape échoue sans rien bloquer
+et la page retombe sur EWAM.
 
 ## Modèles de vent
 

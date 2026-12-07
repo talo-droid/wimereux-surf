@@ -27,7 +27,8 @@ regarde le nord, marche sur la houle de nord et au montant avant la pleine
 mer. Chacun a donc sa bouée, sa fenêtre de direction, son optimum de marée,
 ses secteurs de vent et sa table de fetch — tout est dans SPOTS ci-dessous.
 
-Sources : Open-Meteo (houle, vent, courant), api-maree.fr (marée, clé requise
+Sources : Météo-France MFWAM-FR (houle à courte échéance, voir mfwam.py),
+Open-Meteo (houle au-delà, vent, courant), api-maree.fr (marée, clé requise
 dans API_MAREE_KEY).
 
 Usage :
@@ -894,6 +895,10 @@ def effet_courant(vitesse_kt, direction_vers_deg, dir_houle_deg):
 
 # Attentes entre deux tentatives, en secondes. Trois essais au total.
 ATTENTES_RESEAU = [3, 10]
+# Open-Meteo limite le nombre d'appels par adresse IP, et les serveurs de
+# GitHub partagent les leurs : un refus « trop de requêtes » (HTTP 429) se lève
+# en une ou deux minutes, pas en dix secondes.
+ATTENTES_429 = [45, 120]
 
 
 def _get_json(url: str, params: dict) -> dict:
@@ -916,6 +921,8 @@ def _get_json(url: str, params: dict) -> dict:
     hote = urllib.parse.urlparse(url).netloc
     derniere = None
     for tentative, attente in enumerate([0] + ATTENTES_RESEAU):
+        if derniere == "HTTP 429":
+            attente = ATTENTES_429[min(tentative, len(ATTENTES_429)) - 1]
         if attente:
             print(f"  {hote} : nouvel essai dans {attente} s ({derniere})",
                   file=sys.stderr)
@@ -940,12 +947,42 @@ def _premier_non_nul(*valeurs):
     return None
 
 
+# Modèles de vagues, du préféré au moins préféré. MFWAM-FR vient du dépôt
+# public de Météo-France (voir mfwam.py) ; les trois autres d'Open-Meteo.
+#   MFWAM-FR : Météo-France, 2,5 km, horaire, ~48 h — la référence à courte échéance
+#   EWAM     : DWD, ~5 km, horaire, 78 h
+#   MFWAM    : Météo-France global, ~8 km (le « 10 km » de Windguru), 10 jours
+#   GWAM     : DWD, ~25 km, 7 jours
+MODELES_HOULE = ["ewam", "meteofrance_wave", "gwam"]
+NOMS_HOULE = {"mfwam_fr": "MFWAM-FR 2,5 km", "ewam": "EWAM",
+              "meteofrance_wave": "MFWAM", "gwam": "GWAM"}
+# Après la dernière heure de MFWAM-FR, l'écart de hauteur avec le modèle relais
+# s'efface sur ce nombre d'heures : pas de marche d'escalier à 48 h.
+RACCORD_HOULE_H = 12.0
+
+
+def _vers_local(t: datetime) -> datetime:
+    """Heure UTC → heure de Paris sans fuseau, comme les heures d'Open-Meteo."""
+    if _ZONE:
+        return t.astimezone(_ZONE).replace(tzinfo=None)
+    return t.replace(tzinfo=None) + timedelta(hours=1)
+
+
 def recuperer_houle(sp, heures: int) -> dict[datetime, dict]:
     """
     Mer TOTALE (wave_*), c'est-à-dire mer du vent et houle longue combinées :
     c'est ce que publie la bouée dans ses colonnes Sig. wave height, Tpeak et
-    Peak direction. EWAM (~5 km) d'abord, GWAM (~25 km) au-delà de 4 jours ;
-    l'écart entre les deux mesure la fiabilité du créneau.
+    Peak direction.
+
+    MFWAM-FR (2,5 km) sert de référence tant qu'il couvre l'heure, soit environ
+    deux jours. Au-delà, on relaie par EWAM, puis MFWAM global, puis GWAM. Le
+    relais est recalé sur MFWAM-FR pour éviter une marche à la jonction :
+      - période : Open-Meteo ne fournit plus que la période moyenne, MFWAM-FR
+        donne la vraie période pic ; on applique au relais le rapport médian
+        des deux, mesuré sur les heures communes ;
+      - hauteur : l'écart à la dernière heure commune s'efface en douze heures.
+    L'écart entre la référence et la médiane des autres modèles mesure la
+    fiabilité du créneau.
     """
     champs = ["wave_height", "wave_peak_period", "wave_period", "wave_direction",
               "swell_wave_height", "swell_wave_peak_period"]
@@ -953,31 +990,78 @@ def recuperer_houle(sp, heures: int) -> dict[datetime, dict]:
     donnees = _get_json(
         "https://marine-api.open-meteo.com/v1/marine",
         {"latitude": lat, "longitude": lon, "hourly": ",".join(champs),
-         "models": "ewam,gwam", "timezone": FUSEAU,
+         "models": ",".join(MODELES_HOULE), "timezone": FUSEAU,
          "forecast_hours": min(heures, 168), "cell_selection": "sea"},
     )
     h = donnees["hourly"]
+    temps = [datetime.fromisoformat(t) for t in h["time"]]
 
-    def valeur(champ, i):
-        return _premier_non_nul(
-            h.get(f"{champ}_ewam", [None] * (i + 1))[i],
-            h.get(f"{champ}_gwam", [None] * (i + 1))[i],
-            h.get(champ, [None] * (i + 1))[i])
+    def serie(champ, mod):
+        return h.get(f"{champ}_{mod}") or [None] * len(temps)
+
+    # Une prévision par modèle et par heure : (hauteur, période, direction,
+    # houle longue, sa période). Période pic si le modèle la donne, sinon moyenne.
+    prev = {}
+    for mod in MODELES_HOULE:
+        hs, tp, tm, dr = (serie("wave_height", mod), serie("wave_peak_period", mod),
+                          serie("wave_period", mod), serie("wave_direction", mod))
+        sh, st = serie("swell_wave_height", mod), serie("swell_wave_peak_period", mod)
+        prev[mod] = {t: (hs[i], _premier_non_nul(tp[i], tm[i]), dr[i], sh[i], st[i])
+                     for i, t in enumerate(temps) if hs[i] is not None}
+
+    try:
+        import mfwam
+        _, fr_utc = mfwam.charger(sp["point_houle"])
+    except Exception:
+        fr_utc = {}
+    prev["mfwam_fr"] = {
+        _vers_local(t): (v.get("swh"), v.get("pp1d"), v.get("mwd"),
+                         v.get("shts"), v.get("mpts"))
+        for t, v in fr_utc.items() if v.get("swh") is not None}
+    fr = prev["mfwam_fr"]
+    fin_fr = max(fr) if fr else None
+
+    # Recalage de chaque relais sur MFWAM-FR, à partir des heures communes.
+    recalage = {}
+    for mod in MODELES_HOULE:
+        communes = sorted(t for t in fr if t in prev[mod])
+        rapports = sorted(fr[t][1] / prev[mod][t][1] for t in communes
+                          if fr[t][1] and prev[mod][t][1])
+        k = rapports[len(rapports) // 2] if rapports else 1.0
+        fin = communes[-6:]
+        dh = (sum(fr[t][0] - prev[mod][t][0] for t in fin) / len(fin)) if fin else 0.0
+        recalage[mod] = (min(1.6, max(0.8, k)), dh)
 
     resultat = {}
-    for i, horodatage in enumerate(h["time"]):
-        periode = _premier_non_nul(valeur("wave_peak_period", i),
-                                   valeur("wave_period", i))
-        e = h.get("wave_height_ewam", [None] * (i + 1))[i]
-        g = h.get("wave_height_gwam", [None] * (i + 1))[i]
-        resultat[datetime.fromisoformat(horodatage)] = {
-            "hauteur_m": valeur("wave_height", i),
-            "tpeak_s": periode,
-            "direction_deg": valeur("wave_direction", i),
-            "houle_longue_m": valeur("swell_wave_height", i),
-            "houle_longue_s": valeur("swell_wave_peak_period", i),
-            "ecart_modeles_m": (round(abs(e - g), 2)
-                                if e is not None and g is not None else None),
+    for t in temps:
+        dispo = [m for m in ["mfwam_fr"] + MODELES_HOULE if t in prev[m]]
+        if not dispo:
+            resultat[t] = {"hauteur_m": None, "tpeak_s": None, "direction_deg": None,
+                           "houle_longue_m": None, "houle_longue_s": None,
+                           "ecart_modeles_m": None, "modele_houle": "—"}
+            continue
+        ref = dispo[0]
+        hs, tp, dr, sh, st = prev[ref][t]
+        if ref != "mfwam_fr" and fin_fr is not None:
+            k, dh = recalage[ref]
+            poids = 1.0 if t <= fin_fr else max(
+                0.0, 1.0 - (t - fin_fr).total_seconds() / 3600.0 / RACCORD_HOULE_H)
+            hs = max(0.0, hs + dh * poids)
+            tp = tp * k if tp is not None else None
+        autres = sorted(prev[m][t][0] for m in dispo[1:])
+        ecart = None
+        if autres:
+            n = len(autres)
+            med = autres[n // 2] if n % 2 else (autres[n // 2 - 1] + autres[n // 2]) / 2
+            ecart = round(abs(prev[ref][t][0] - med), 2)
+        resultat[t] = {
+            "hauteur_m": round(hs, 2),
+            "tpeak_s": round(tp, 2) if tp is not None else None,
+            "direction_deg": dr,
+            "houle_longue_m": sh,
+            "houle_longue_s": st,
+            "ecart_modeles_m": ecart,
+            "modele_houle": NOMS_HOULE[ref],
         }
 
     if all(v["hauteur_m"] is None for v in resultat.values()):
@@ -1431,6 +1515,8 @@ class Creneau:
     # Wimereux : part de la note conservée quand la mer couvre la plage et
     # bat la digue (1 = aucun effet).
     facteur_digue: float = 1.0
+    # Modèle de vagues retenu pour l'heure (MFWAM-FR, EWAM, MFWAM ou GWAM).
+    modele_houle: str = "—"
 
     def ligne(self) -> str:
         def c(n):
@@ -1598,6 +1684,7 @@ def construire_creneaux(sp, heures: int):
             note_wing=n_wing, wing_detail=detail_wing,
             aile_m2=aile, toilage=toilage,
             facteur_digue=f_digue,
+            modele_houle=h.get("modele_houle", "—"),
         ))
 
     calculer_sessions(creneaux)
