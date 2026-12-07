@@ -319,7 +319,8 @@
   Mesures en temps réel : bouée houlographe d'Ambleteuse,
   <a href="https://www.geodunes.fr/acces-aux-donnees-temps-reel-de-la-bouee-dambleteuse-62/">Géodunes</a> ;
   bouée de Hastings, <a href="https://wavenet.cefas.co.uk/">Cefas WaveNet</a>.
-  <br>Houle et vent : Open-Meteo (modèles EWAM et GWAM).
+  <br>Houle : <a href="https://meteo.data.gouv.fr/">Météo-France</a> (MFWAM-FR 2,5 km, référence sur deux jours),
+  puis Open-Meteo (EWAM, MFWAM, GWAM). Vent : Open-Meteo.
   Données de marée fournies par <a href="https://api-maree.fr/">api-maree.fr</a>
   sous licence CC BY, calculées à partir de composantes harmoniques
   Ifremer / PREVIMER, elles-mêmes sous licence CC BY.
@@ -512,6 +513,9 @@ function tableauJournee(creneaux, dureeSession) {
           cel.classList.add("fond");
           cel.innerHTML = bloc(c.hauteur_m.toFixed(2), teinte(c.hauteur_m, ECHELLE_HOULE));
           if (c.note_totale === noteMax) cel.classList.add("pointe");
+          cel.title = `${c.hauteur_m.toFixed(2)} m`
+            + (c.modele_houle && c.modele_houle !== "—" ? ` · ${c.modele_houle}` : "")
+            + (c.ecart_modeles_m != null ? ` · écart avec les autres modèles ${c.ecart_modeles_m.toFixed(2)} m` : "");
           break;
         case "periode":
           cel.textContent = c.tpeak_s.toFixed(1);
@@ -864,7 +868,19 @@ function afficher() {
     const age = Math.round((Date.now() - new Date(b.instant).getTime()) / 60000);
     const quand = age < 90 ? `il y a ${Math.max(age, 0)} min` : `il y a ${Math.round(age / 60)} h`;
     const v = x => String(x).replace(".", ",");
-    detail.innerHTML = `<span style="${age > 360 ? "opacity:.6" : ""}"><b>En ce moment</b>,
+    // Plus de six heures sans mesure : la bouée est muette (batterie, panne,
+    // maintenance). On le dit plutôt que de présenter une vieille mesure
+    // comme celle du moment.
+    if (age > 360) {
+      const t = new Date(b.instant);
+      const jour = t.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+      detail.innerHTML = `<span style="opacity:.6">Bouée d'Ambleteuse muette depuis ${jour}
+        à ${String(t.getHours()).padStart(2, "0")}h${String(t.getMinutes()).padStart(2, "0")}
+        (dernière mesure ${v(b.hauteur_m.toFixed(2))} m à ${v(b.periode_pic_s.toFixed(1))} s)
+        · <a href="${b.source}" target="_blank" rel="noopener noreferrer"
+             style="color:inherit">Géodunes</a></span><br>` + detail.innerHTML;
+    } else
+    detail.innerHTML = `<span><b>En ce moment</b>,
       bouée d'Ambleteuse ${quand} : <b>${v(b.hauteur_m.toFixed(2))} m à ${v(b.periode_pic_s.toFixed(1))} s</b>,
       du ${Math.round(b.direction_pic)}° ${rose(b.direction_pic)}${b.temp_eau != null
         ? `, eau ${v(b.temp_eau.toFixed(1))} °C` : ""}${b.vent_kt != null
