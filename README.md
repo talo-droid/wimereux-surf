@@ -413,7 +413,10 @@ La houle vient de quatre modèles, pris dans cet ordre :
   échéance. Il n'est pas sur Open-Meteo : `mfwam.py` télécharge le dernier run
   complet sur le dépôt public de Météo-France (un GRIB2 de 5 Mo par heure,
   quatre runs par jour, en ligne 4 h 30 après l'heure du run) et garde les
-  valeurs aux points de houle dans `mfwam_cache.json` ;
+  valeurs dans `mfwam_cache.json`. Il est lu juste devant chaque plage
+  (`point_houle_fr`), à 2–3 km du bord, là où les modèles plus grossiers sont
+  lus au large : par vent d'est, un clapot né en pleine Manche n'atteint pas
+  Wimereux, abrité par la côte ;
 - **EWAM** (DWD), ~5 km, jusqu'à 78 h ;
 - **MFWAM** (Météo-France global), ~8 km — le « MFWAM 10 km » de Windguru —,
   jusqu'à 10 jours ;

@@ -59,10 +59,12 @@ def cle_point(lat: float, lon: float) -> str:
 
 
 def points_suivis() -> dict[str, tuple[float, float]]:
-    """Les points de houle des spots et du week-end à Siouville."""
+    """Les points MFWAM-FR des spots (devant la plage) et du week-end à Siouville."""
     import previsions
-    pts = {cle_point(*sp["point_houle"]): sp["point_houle"]
-           for sp in previsions.SPOTS.values()}
+    pts = {}
+    for sp in previsions.SPOTS.values():
+        pt = sp.get("point_houle_fr", sp["point_houle"])
+        pts[cle_point(*pt)] = pt
     try:
         import weekend
         pts[cle_point(*weekend.SIOUVILLE["point_houle"])] = weekend.SIOUVILLE["point_houle"]

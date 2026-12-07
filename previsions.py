@@ -83,6 +83,10 @@ SPOTS = {
         # page WaveNet ("The wave conditions at ...").
         "bouee": "Hastings",
         "point_houle": (50.80, 0.65),
+        # MFWAM-FR (2,5 km) dessine la côte : on le lit juste devant le spot,
+        # à 2-3 km du bord. Au point de Hastings, en pleine Manche, un clapot
+        # d'est que la côte arrête à Wimereux fausserait la direction.
+        "point_houle_fr": (50.775, 1.565),
         "point_spot": (50.7683, 1.6086),
         # Vent pris un peu au large : une maille de 1,5 à 2 km posée sur le
         # trait de côte mélange terre et mer, et la rugosité du sol freine le
@@ -146,6 +150,7 @@ SPOTS = {
         # à vérifier sur la fiche de la station.
         "bouee": "Sandettie",
         "point_houle": (51.15, 1.79),
+        "point_houle_fr": (50.990, 1.835),
         "point_spot": (50.9700, 1.8500),
         "point_vent": (50.9850, 1.8400),
         "point_courant": (51.00, 1.83),
@@ -1011,7 +1016,7 @@ def recuperer_houle(sp, heures: int) -> dict[datetime, dict]:
 
     try:
         import mfwam
-        _, fr_utc = mfwam.charger(sp["point_houle"])
+        _, fr_utc = mfwam.charger(sp.get("point_houle_fr", sp["point_houle"]))
     except Exception:
         fr_utc = {}
     prev["mfwam_fr"] = {
