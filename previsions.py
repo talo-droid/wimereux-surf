@@ -140,7 +140,7 @@ SPOTS = {
         # contre la mesure et contre l'œil.
         "liens": {
             "bouee": "https://wavenet.cefas.co.uk/details/HASTINGSWN/INT",
-            "webcam": "https://www.youtube.com/watch?v=Cwg88b-9rlI",
+            "webcam": "https://www.youtube.com/channel/UCGwz0lO8Mp9ZvmGZOQmX7nQ/live",
             "previsions": "https://www.windguru.cz/48354",
         },
     },
