@@ -1,12 +1,12 @@
 {
  "annonces": {
-  "calais|surf|2026-12-12": {
-   "note": 4.72,
-   "debut": "2026-12-12T13:00:00"
-  },
   "wimereux|surf|2026-12-16": {
    "note": 3.53,
    "debut": "2026-12-16T16:00:00"
+  },
+  "wimereux|surf|2026-12-17": {
+   "note": 3.89,
+   "debut": "2026-12-17T16:00:00"
   }
  },
  "immediats": [],
