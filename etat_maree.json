@@ -1,18 +1,19 @@
 {
  "faits": [
-  "2026-12-16T16:24|-60"
+  "2026-12-16T16:24|-60",
+  "2026-12-17T17:16|0"
  ],
  "surprise": null,
  "dernier": {
-  "le": "2026-12-16T15:58",
-  "moment": "1 h avant la pleine mer",
+  "le": "2026-12-17T17:59",
+  "moment": "à la pleine mer",
   "mesure": {
    "nom": "Hastings",
-   "instant": "2026-12-16T15:00+01:00",
-   "hauteur_m": 2.1,
-   "periode_pic_s": 6.9,
-   "note_mesuree": 3.09,
-   "note_prevue": 3.42
+   "instant": "2026-12-17T17:30+01:00",
+   "hauteur_m": 1.33,
+   "periode_pic_s": 5.6,
+   "note_mesuree": 3.23,
+   "note_prevue": 3.19
   }
  }
 }
