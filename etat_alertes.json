@@ -23,10 +23,15 @@
   "calais|surf|2026-12-21": {
    "note": 3.15,
    "debut": "2026-12-21T10:00:00"
+  },
+  "calais|surf|2026-12-20": {
+   "note": 3.07,
+   "debut": "2026-12-20T16:00:00"
   }
  },
  "immediats": [
-  "wimereux|surf|2026-12-17T16:00:00"
+  "wimereux|surf|2026-12-17T16:00:00",
+  "wimereux|surf|2026-12-18T11:00:00"
  ],
  "surprise": null
 }
