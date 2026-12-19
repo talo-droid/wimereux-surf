@@ -1,18 +1,18 @@
 {
- "maj": "19/12 12h53",
- "w_surf": "4.7",
+ "maj": "19/12 15h03",
+ "w_surf": "4.6",
  "w_surf_q": "dim 09h",
  "w_surf_c": "#1C7A5D",
  "w_wing": "2.9",
  "w_wing_q": "mar 12h",
  "w_wing_c": "#96851B",
- "c_surf": "3.1",
+ "c_surf": "3.2",
  "c_surf_q": "lun 09h",
  "c_surf_c": "#96851B",
  "c_wing": "3.1",
  "c_wing_q": "mar 14h",
  "c_wing_c": "#96851B",
- "top": "Wimereux 4.7 dim 09h",
+ "top": "Wimereux 4.6 dim 09h",
  "siou": "pas encore",
  "siou_c": "#CBD5D6"
 }
