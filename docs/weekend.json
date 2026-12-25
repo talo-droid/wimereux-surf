@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-25T13:25",
+ "maj": "2026-12-25T22:23",
  "vendredi": "2027-01-01",
  "dimanche": "2027-01-03",
  "verdict": "PAS ENCORE",
@@ -19,39 +19,71 @@
    "creneau": null,
    "confiance": null,
    "houle_max_m": 0.68,
-   "vent_max_kt": 9,
-   "rafales_max_kt": 21,
+   "vent_max_kt": 16,
+   "rafales_max_kt": 28,
    "heures": [
     {
      "h": 9,
      "houle": 0.68,
      "t": 7.7,
-     "vent": 8,
-     "dv": 271,
+     "vent": 16,
+     "dv": 300,
      "ok": false
     },
     {
      "h": 10,
      "houle": 0.64,
      "t": 7.6,
-     "vent": 8,
-     "dv": 267,
+     "vent": 16,
+     "dv": 299,
      "ok": false
     },
     {
      "h": 11,
      "houle": 0.62,
      "t": 7.6,
-     "vent": 8,
-     "dv": 263,
+     "vent": 15,
+     "dv": 298,
      "ok": false
     },
     {
      "h": 12,
      "houle": 0.58,
      "t": 7.5,
-     "vent": 9,
-     "dv": 256,
+     "vent": 14,
+     "dv": 298,
+     "ok": false
+    },
+    {
+     "h": 13,
+     "houle": 0.56,
+     "t": 7.4,
+     "vent": 14,
+     "dv": 297,
+     "ok": false
+    },
+    {
+     "h": 14,
+     "houle": 0.6,
+     "t": 6.9,
+     "vent": 13,
+     "dv": 310,
+     "ok": false
+    },
+    {
+     "h": 15,
+     "houle": 0.62,
+     "t": 6.3,
+     "vent": 12,
+     "dv": 305,
+     "ok": false
+    },
+    {
+     "h": 16,
+     "houle": 0.66,
+     "t": 5.8,
+     "vent": 11,
+     "dv": 297,
      "ok": false
     }
    ]
