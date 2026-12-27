@@ -1,5 +1,10 @@
 {
- "annonces": {},
+ "annonces": {
+  "wimereux|surf|2026-12-30": {
+   "note": 3.25,
+   "debut": "2026-12-30T14:00:00"
+  }
+ },
  "immediats": [],
  "surprise": null
 }
